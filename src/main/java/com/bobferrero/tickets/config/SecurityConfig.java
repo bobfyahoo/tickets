@@ -44,6 +44,7 @@ public class SecurityConfig {
                         // Allow static resources served from src/main/resources/static/
                         .requestMatchers(
                                 "/",
+                                "/actuator/**",
                                 "/index.html",
                                 "/favicon.ico",
                                 "/css/**",
