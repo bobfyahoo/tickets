@@ -28,4 +28,5 @@ public class Status {
     @Size(min = 1, max = 255)
     private String description;
 
+    private boolean active;
 }

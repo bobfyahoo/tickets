@@ -98,6 +98,7 @@ class AssigneeServiceTest {
         Assignee updatedInput = Assignee.builder()
                 .name("Updated Name")
                 .email("updated@example.com")
+                .active(true)
                 .build();
 
         when(repository.findById(1L)).thenReturn(Optional.of(existing));
@@ -107,6 +108,27 @@ class AssigneeServiceTest {
 
         assertEquals("Updated Name", result.getName());
         assertEquals("updated@example.com", result.getEmail());
+        verify(repository).findById(1L);
+        verify(repository).save(existing);
+    }
+
+    @Test
+    void updateAssignee_whenFound_updatesActive() {
+        Assignee existing = sampleAssignee(1L);
+        Assignee updatedInput = Assignee.builder()
+                .name("Updated Name")
+                .email("updated@example.com")
+                .active(false)
+                .build();
+
+        when(repository.findById(1L)).thenReturn(Optional.of(existing));
+        when(repository.save(existing)).thenReturn(existing);
+
+        Assignee result = service.updateAssignee(1L, updatedInput);
+
+        assertEquals("Updated Name", result.getName());
+        assertEquals("updated@example.com", result.getEmail());
+        assertEquals(false, result.isActive());
         verify(repository).findById(1L);
         verify(repository).save(existing);
     }

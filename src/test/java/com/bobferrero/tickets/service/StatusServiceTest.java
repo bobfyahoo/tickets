@@ -78,6 +78,7 @@ class StatusServiceTest {
                 .id(42L)
                 .code("IN_PROGRESS")
                 .description("Work is underway")
+                .active(true)
                 .build();
 
         Status saved = sampleStatus(1L);
@@ -97,6 +98,7 @@ class StatusServiceTest {
         Status updatedInput = Status.builder()
                 .code("CLOSED")
                 .description("Ticket is resolved")
+                .active(false)
                 .build();
 
         when(repository.findById(1L)).thenReturn(Optional.of(existing));
@@ -106,6 +108,7 @@ class StatusServiceTest {
 
         assertEquals("CLOSED", result.getCode());
         assertEquals("Ticket is resolved", result.getDescription());
+        assertFalse(result.isActive());
         verify(repository).findById(1L);
         verify(repository).save(existing);
     }

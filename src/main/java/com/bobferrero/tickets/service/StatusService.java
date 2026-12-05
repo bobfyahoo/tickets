@@ -45,6 +45,7 @@ public class StatusService {
 
         existing.setCode(updatedStatus.getCode());
         existing.setDescription(updatedStatus.getDescription());
+        existing.setActive(updatedStatus.isActive());
 
         return repository.save(existing);
     }

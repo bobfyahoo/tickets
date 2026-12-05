@@ -28,4 +28,6 @@ public class Assignee {
     @Size(min = 1, max = 255)
     private String email;
 
+    private boolean active;
+
 }

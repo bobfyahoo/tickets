@@ -45,6 +45,7 @@ public class AssigneeService {
 
         existing.setName(updatedAssignee.getName());
         existing.setEmail(updatedAssignee.getEmail());
+        existing.setActive(updatedAssignee.isActive());
 
         return repository.save(existing);
     }
